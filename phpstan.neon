@@ -1,0 +1,17 @@
+parameters:
+    level: 5
+    paths:
+        - app
+        - config
+        - database
+        - routes
+    ignoreErrors:
+        # Ignorar errores de hasRole - método existe en User model
+        - '#Call to an undefined method.*hasRole\(\)#'
+        - '#Method.*hasRole\(\) not found#'
+        - '#Undefined method.*hasRole#'
+    excludePaths:
+        - vendor
+        - node_modules
+        - storage
+        - bootstrap/cache

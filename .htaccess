@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirigir la raíz del proyecto a la carpeta public
+    RewriteCond %{REQUEST_URI} ^/sistema_inventario/?$
+    RewriteRule ^(.*)$ /sistema_inventario/public [R=301,L]
+    
+    # Redirigir todas las demás peticiones a la carpeta public
+    RewriteCond %{REQUEST_URI} !^/sistema_inventario/public/
+    RewriteCond %{REQUEST_URI} ^/sistema_inventario/
+    RewriteRule ^(.*)$ /sistema_inventario/public/$1 [L,QSA]
+</IfModule>

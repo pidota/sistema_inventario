@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base móvil: evita zoom de texto iOS y refuerza ancho útil */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Custom styles for admin layout */
+body {
+    overflow-x: hidden;
+}
+
+/* Sidebar admin: altura viewport + scroll (misma idea que panel funcionario) */
+.admin-layout .admin-sidebar {
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+/* Sidebar inventario: scroll interno en pantallas bajas */
+.inventario-layout #sidebar {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+/* Director: contenido a ancho completo en móvil (antes quedaba hueco por ml-64) */
+@media (max-width: 768px) {
+    .director-layout .director-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Legacy: vistas que aún usen .main-content dentro de admin */
+.admin-layout .main-content {
+    margin-left: 16rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    width: calc(100% - 16rem);
+}
+
+@media (max-width: 768px) {
+    .admin-layout .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* Scrollbar sidebar oscura (inventario / admin slate) */
+#sidebar::-webkit-scrollbar,
+#adminSidebar::-webkit-scrollbar,
+.fixed.left-0::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sidebar::-webkit-scrollbar-track,
+#adminSidebar::-webkit-scrollbar-track,
+.fixed.left-0::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+#sidebar::-webkit-scrollbar-thumb,
+#adminSidebar::-webkit-scrollbar-thumb,
+.fixed.left-0::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 3px;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover,
+#adminSidebar::-webkit-scrollbar-thumb:hover,
+.fixed.left-0::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Scrollbar personalizado para actividad reciente */
+.scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Line clamp para truncar texto */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Imágenes de producto: miniatura y vista ampliada sin recorte */
+.producto-imagen-thumb {
+    display: block;
+    height: 100%;
+    width: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.producto-imagen-celda-size {
+    height: clamp(2.25rem, 6vw, 2.75rem);
+    width: clamp(2.25rem, 6vw, 2.75rem);
+}
+
+.producto-imagen-celda-size-md {
+    height: clamp(2.5rem, 7vw, 3.5rem);
+    width: clamp(2.5rem, 7vw, 3.5rem);
+}
+
+.producto-imagen-preview-box {
+    height: clamp(3.25rem, 10vw, 4rem);
+    width: clamp(3.25rem, 10vw, 4rem);
+}
+
+.producto-imagen-vista-media {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(12rem, 38vh);
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.producto-imagen-overlay {
+    padding: max(0.75rem, env(safe-area-inset-top, 0px))
+        max(0.75rem, env(safe-area-inset-right, 0px))
+        max(0.75rem, env(safe-area-inset-bottom, 0px))
+        max(0.75rem, env(safe-area-inset-left, 0px));
+}
+
+.producto-imagen-lightbox-panel {
+    display: flex;
+    width: 100%;
+    max-width: min(56rem, 100%);
+    max-height: min(92dvh, 100%);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+}
+
+.producto-imagen-lightbox-frame {
+    display: flex;
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #000;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+}
+
+.producto-imagen-ampliada {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(76dvh, calc(100dvh - 5.5rem));
+    object-fit: contain;
+    object-position: center;
+}

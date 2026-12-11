@@ -1,0 +1,22 @@
+# Ignorar archivos Blade de Laravel
+**/*.blade.php
+
+# Ignorar directorios de Laravel
+vendor/
+node_modules/
+storage/
+bootstrap/
+public/
+resources/views/**/*.blade.php
+
+# Ignorar archivos de configuración
+.env
+.env.example
+.env.local
+
+
+
+
+
+
+
